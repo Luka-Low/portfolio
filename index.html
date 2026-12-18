@@ -478,9 +478,9 @@ img.wii-wordmark-img{display:block;margin:0 auto 10px;width:clamp(96px,13vw,150p
 /* ---------- Curseur Wii ---------- */
 :root{--wii-cursor:url("assets/wii-hand.png")}
 @media (hover:hover) and (pointer:fine){
-  html,body{cursor:var(--wii-cursor) 8 1,auto}
+  html,body{cursor:var(--wii-cursor) 4 1,auto}
   body *{cursor:inherit!important}
-  a,button,[role="tab"],.channel-tile,.filter,.voirplus{cursor:var(--wii-cursor) 8 1,pointer!important}
+  a,button,[role="tab"],.channel-tile,.filter,.voirplus{cursor:var(--wii-cursor) 4 1,pointer!important}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -504,6 +504,7 @@ img.wii-wordmark-img{display:block;margin:0 auto 10px;width:clamp(96px,13vw,150p
     </div>
   </div>
 </div>
+<audio id="backgroundMusic" src="wii.mp3" loop preload="none"></audio>
 
 <a class="skip-link" href="#main">Aller au contenu</a>
 
@@ -661,12 +662,13 @@ img.wii-wordmark-img{display:block;margin:0 auto 10px;width:clamp(96px,13vw,150p
 
 <footer>
   © 2026 Luka Corporation · Fait avec une croix directionnelle et tout l'amour que j'ai légalement le droit de donner.
+  <div><a href="mentions-legales.html">Mentions légales</a></div>
 </footer>
 
 <script type="application/json" id="fallbackData">
 {
   "channels": [
-    {"id":"k-ewan","name":"K-Ewan","platform":"YouTube","url":"https://www.youtube.com/@k-ewan","avatar":"assets/pdp_pokemon.jpg"},
+    {"id":"k-ewan","name":"K-Ewan","platform":"YouTube","url":"https://www.youtube.com/@k-ewan","avatar":"assets/k-ewan-logo.png"},
     {"id":"xoon","name":"XOON","platform":"YouTube","url":"https://www.youtube.com/@Just_XOON","avatar":"https://yt3.googleusercontent.com/AVmSXcxZ4OK6OChpsx92lLPpqpE6RQrBNQD37K_7E01GBz0GS2iSgEAm9ijikw227Y1QNAaqmZo=s160-c-k-c0x00ffffff-no-rj"},
     {"id":"sai-fu","name":"Sai-fu","platform":"YouTube","url":"https://www.youtube.com/@Sai-fuuu","avatar":"https://yt3.googleusercontent.com/rT_oASr91yT2KE3G8LkAVtQBm0gHzNei1ojfmGZyF9rrlL12E1HK2usCrlufqeyi1GVifHo2rOU=s160-c-k-c0x00ffffff-no-rj"},
     {"id":"espalodons","name":"espalodons","platform":"YouTube","url":"https://www.youtube.com/@espalodons","avatar":"https://yt3.googleusercontent.com/JHU2w1PWoIUh6l7dd4KZymlI7G9vTUC1TIaaYj_AqxHZi2rpnNibYKeYo4o2RAMnh2FLc72WkQ=s160-c-k-c0x00ffffff-no-rj"},
@@ -696,8 +698,9 @@ img.wii-wordmark-img{display:block;margin:0 auto 10px;width:clamp(96px,13vw,150p
   };
   var byId = function (id) { return document.getElementById(id); };
 
-  /* ---------- Son d'interface (Web Audio, aucun fichier externe) ---------- */
+  /* ---------- Effets sonores et musique d'ambiance ---------- */
   var soundOn = true, audioCtx = null;
+  var backgroundMusic = byId('backgroundMusic');
   try { soundOn = localStorage.getItem('tchak-ds-son') !== '0'; } catch (e) {}
   function updateSoundButtons() {
     var entry = byId('enterSound'), header = byId('soundToggle');
@@ -727,10 +730,26 @@ img.wii-wordmark-img{display:block;margin:0 auto 10px;width:clamp(96px,13vw,150p
       osc.start(now); osc.stop(now + 0.18);
     } catch (e) { /* son optionnel */ }
   }
+  function playMusic() {
+    var playback = backgroundMusic.play();
+    if (playback && playback.catch) {
+      playback.catch(function (error) {
+        var button = byId('soundToggle');
+        if (!button) return;
+        var message = error && error.name === 'NotAllowedError'
+          ? 'Clique pour lancer la musique'
+          : 'Impossible de lire wii.mp3';
+        button.title = message;
+        button.setAttribute('aria-label', message);
+      });
+    }
+  }
   function setSound(on) {
     soundOn = !!on;
     try { localStorage.setItem('tchak-ds-son', soundOn ? '1' : '0'); } catch (e) {}
     updateSoundButtons();
+    if (soundOn) playMusic();
+    else backgroundMusic.pause();
     if (soundOn) blip(740);
   }
   updateSoundButtons();
@@ -739,6 +758,7 @@ img.wii-wordmark-img{display:block;margin:0 auto 10px;width:clamp(96px,13vw,150p
   var entered = false;
   try { entered = localStorage.getItem('tchak-ds-entree') === '1'; } catch (e) {}
   var entree = byId('entree');
+  if (entered && soundOn) playMusic();
   if (entered || !soundOn) {
     if (entree) entree.hidden = true;
   } else {
@@ -749,7 +769,7 @@ img.wii-wordmark-img{display:block;margin:0 auto 10px;width:clamp(96px,13vw,150p
   function enterSite(withSound) {
     try { localStorage.setItem('tchak-ds-entree', '1'); } catch (e) {}
     if (entree) entree.hidden = true;
-    if (withSound) blip(880);
+    if (withSound && soundOn) { playMusic(); blip(880); }
   }
 
   /* ---------- Navigation et révélation au scroll ---------- */
@@ -778,7 +798,10 @@ img.wii-wordmark-img{display:block;margin:0 auto 10px;width:clamp(96px,13vw,150p
       if (target) { target.scrollIntoView({behavior:'smooth',block:'start'}); blip(560); }
     });
   });
-  byId('soundToggle').addEventListener('click', function () { setSound(!soundOn); });
+  byId('soundToggle').addEventListener('click', function () {
+    if (soundOn && backgroundMusic.paused) { playMusic(); return; }
+    setSound(!soundOn);
+  });
 
   var revealItems = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
