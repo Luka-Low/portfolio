@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luka Corporation</title>
+<meta name="description" content="Portfolio de Luka, monteur vidéo : montage, rythme, sous-titres et étalonnage, présenté comme une interface Wii.">
+<meta name="theme-color" content="#0b2392">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='12' width='56' height='40' rx='14' fill='%23166bff' stroke='white' stroke-width='4'/%3E%3Ccircle cx='19' cy='39' r='6' fill='%23ffe36b'/%3E%3Ccircle cx='45' cy='39' r='6' fill='%23ff86c8'/%3E%3Cpath d='M25 27h14' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<noscript><style>.entree{display:none!important}body{opacity:1!important}</style></noscript>
+<style>
+:root{
+  --navy:#071761; --blue:#176cff; --blue2:#69c8ff; --sky:#e9f5ff;
+  --ink:#08143f; --paper:#fbfdff; --lilac:#b9a6ff; --mint:#8cf0cf;
+  --yellow:#ffe36b; --pink:#ff8dcc; --orange:#ffae70; --line:rgba(255,255,255,.78);
+  --glass:rgba(255,255,255,.14); --glass2:rgba(255,255,255,.24);
+  --shadow:0 18px 44px rgba(2,10,50,.38);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{
+  margin:0;min-height:100vh;overflow-x:hidden;color:var(--ink);
+  font:500 17px/1.55 "Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  background:
+    radial-gradient(circle at 12% 8%,rgba(255,255,255,.22) 0 2px,transparent 3px),
+    radial-gradient(circle at 82% 14%,rgba(255,255,255,.18) 0 2px,transparent 3px),
+    radial-gradient(circle at 68% 72%,rgba(255,255,255,.13) 0 2px,transparent 3px),
+    linear-gradient(155deg,#06145c 0%,#124fc4 44%,#0b2f9f 70%,#061552 100%);
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(closest-side at 50% 46%,rgba(120,210,255,.36),transparent 72%),
+    repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 28px);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.45;
+  background-image:
+    radial-gradient(12px 12px at 10% 20%,rgba(255,255,255,.5) 0 1px,transparent 2px),
+    radial-gradient(9px 9px at 70% 30%,rgba(255,255,255,.4) 0 1px,transparent 2px),
+    radial-gradient(14px 14px at 35% 80%,rgba(255,255,255,.35) 0 1px,transparent 2px);
+  background-size:260px 260px,190px 190px,300px 300px;
+  animation:drift 26s linear infinite;
+}
+img{max-width:100%}
+a{color:inherit}
+button{font:inherit}
+:focus-visible{outline:4px solid var(--yellow);outline-offset:4px}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{width:min(1160px,calc(100% - 36px));margin:0 auto}
+.skip-link{position:fixed;top:-90px;left:18px;z-index:200;background:var(--yellow);color:var(--ink);border-radius:12px;padding:10px 16px;font-weight:800;text-decoration:none}
+.skip-link:focus{top:16px}
+
+/* ---------- Écran d'entrée ---------- */
+.entree{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:22px;
+  background:radial-gradient(circle at 50% 40%,#1c62dc 0%,#071761 62%,#030a35 100%)}
+.entree::before{content:"";position:absolute;inset:0;opacity:.35;pointer-events:none;
+  background-image:radial-gradient(circle,#fff 0 1px,transparent 2px);background-size:44px 44px;animation:drift 18s linear infinite}
+.entree-card{position:relative;width:min(560px,100%);padding:38px 30px 30px;text-align:center;border-radius:36px;
+  background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(215,235,255,.9));
+  border:5px solid #fff;box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 -10px 24px rgba(23,108,255,.12)}
+.entree-logos{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:22px}
+.logo-chip{display:grid;place-items:center;font:900 1.4rem/1 "Trebuchet MS",sans-serif;letter-spacing:-.04em;color:#fff;
+  border-radius:50%;box-shadow:0 8px 0 rgba(7,23,97,.25),inset 0 3px 8px rgba(255,255,255,.5)}
+.logo-chip.wii{width:96px;height:96px;background:linear-gradient(145deg,#fff,#dcecff);color:#1668ff;border:4px solid #fff;font-size:2rem}
+.logo-chip.ds{width:74px;height:74px;background:linear-gradient(145deg,#ff8dcc,#b56aff);font-size:1.25rem}
+.entree-plus{font:900 1.8rem "Trebuchet MS",sans-serif;color:var(--blue)}
+.entree h2{margin:0 0 6px;font:800 clamp(1.7rem,4vw,2.4rem)/1.1 "Trebuchet MS",sans-serif;letter-spacing:-.03em}
+.entree p{margin:0 0 24px;color:#4d5a86}
+.enter-main{width:100%;border:0;border-radius:22px;padding:16px 20px;cursor:pointer;color:#fff;font-weight:800;font-size:1.1rem;
+  background:linear-gradient(180deg,#4ba2ff,#125ddb);box-shadow:0 10px 0 #0a3b9c,0 18px 28px rgba(7,23,97,.28);
+  transition:transform .16s,box-shadow .16s}
+.enter-main:hover{transform:translateY(-2px);box-shadow:0 12px 0 #0a3b9c,0 22px 34px rgba(7,23,97,.3)}
+.enter-main:active{transform:translateY(7px);box-shadow:0 3px 0 #0a3b9c}
+.enter-row{display:flex;gap:10px;margin-top:14px}
+.enter-row button{flex:1;border:3px solid #cfe0ff;background:#fff;color:#173684;border-radius:16px;padding:10px 12px;cursor:pointer;font-weight:800;font-size:.9rem}
+.enter-row button:hover{border-color:var(--blue);background:#eef6ff}
+.enter-row button[aria-pressed="true"]{background:var(--yellow);border-color:#e6bd32}
+
+/* ---------- Barre principale ---------- */
+.bar{position:sticky;top:10px;z-index:80;width:min(1160px,calc(100% - 24px));margin:12px auto 0;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px 9px 14px;
+  border:3px solid rgba(255,255,255,.8);border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(218,236,255,.85));
+  box-shadow:0 14px 34px rgba(3,12,61,.3);backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#102b7c;font-weight:900;white-space:nowrap}
+.brand-mark{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:#fff;
+  background:linear-gradient(145deg,#59b7ff,#1662e8);border:3px solid #fff;box-shadow:0 4px 0 #0d3d9c;font-size:1.05rem}
+.brand small{display:block;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5d6c9d}
+.nav-links{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nav-links a{display:block;text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:800;font-size:.9rem;color:#27408a;transition:background .18s,color .18s,transform .18s}
+.nav-links a:hover{background:#e5f0ff;transform:translateY(-2px)}
+.nav-links a[aria-current="page"]{background:var(--blue);color:#fff}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:3px solid #fff;cursor:pointer;
+  background:linear-gradient(180deg,#ffe36b,#ffc23d);color:#3a2c00;box-shadow:0 4px 0 #b98300;font-weight:900}
+.icon-btn[aria-pressed="false"]{background:linear-gradient(180deg,#e8eefc,#c6d2ec);color:#64719b;box-shadow:0 4px 0 #8f9cbe}
+.menu-btn{display:none}
+
+/* ---------- Hero / console ---------- */
+.page{padding:56px 0}
+.hero{padding-top:34px}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:5px 14px;border-radius:999px;
+  background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.6);color:#eaf4ff;font-weight:800;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.hero-kicker i{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 5px rgba(140,240,207,.2)}
+.hero-head{text-align:center;color:#fff}
+.hero-head h1{margin:6px 0 8px;font-size:clamp(2.5rem,6vw,4.6rem);line-height:1;font-weight:900;letter-spacing:-.055em;text-shadow:0 8px 24px rgba(0,0,0,.3)}
+.hero-head h1 span{color:var(--yellow)}
+.hero-head p{max-width:44em;margin:0 auto;color:#d9e8ff;font-size:1.05rem}
+.console{width:min(960px,100%);margin:30px auto 8px}
+.win{overflow:hidden;border-radius:28px;border:5px solid rgba(255,255,255,.92);
+  background:linear-gradient(160deg,#ffffff,#dcecff);box-shadow:var(--shadow),inset 0 0 0 2px rgba(23,108,255,.12)}
+.win-title{display:flex;align-items:center;gap:10px;padding:10px 16px;color:#fff;font-weight:800;font-size:.9rem;
+  background:linear-gradient(90deg,#0a3ea8,#2f8bff 60%,#72c9ff);border-bottom:3px solid rgba(255,255,255,.45)}
+.win-title .led{width:11px;height:11px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px rgba(140,240,207,.25)}
+.win-title .dots{margin-left:auto;letter-spacing:.18em;opacity:.85}
+.win-body{padding:26px}
+.screen-top{position:relative}
+.screen-top .win-body{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding:30px}
+.identity h2{margin:0 0 8px;font-size:clamp(2rem,4.3vw,3.2rem);font-weight:900;letter-spacing:-.045em;line-height:1.02;color:#0c2b86}
+.identity h2 em{font-style:normal;color:#1d75ff}
+.identity .role{display:inline-block;margin:4px 0 12px;padding:5px 12px;border-radius:999px;background:var(--yellow);border:2px solid #d8ad20;font-weight:900;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+.identity p{margin:0 0 20px;color:#3d4c7d;max-width:38em}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer;
+  padding:11px 20px;border-radius:16px;border:3px solid #fff;font-weight:900;font-size:.92rem;color:#fff;
+  background:linear-gradient(180deg,#48a2ff,#145fdc);box-shadow:0 6px 0 #0a3a94;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 #0a3a94}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #0a3a94}
+.btn.alt{background:linear-gradient(180deg,#fff,#d7e8ff);color:#12358e;box-shadow:0 6px 0 #9bb5e6}
+.btn.yellow{background:linear-gradient(180deg,#ffea8c,#ffc72f);color:#4d3500;box-shadow:0 6px 0 #bb8b00}
+.btn.small{padding:8px 14px;font-size:.82rem;border-width:2px}
+.avatar-tile{position:relative;justify-self:center;width:min(100%,240px);aspect-ratio:1;border-radius:34px;
+  background:linear-gradient(145deg,var(--lilac),var(--pink));border:5px solid #fff;box-shadow:0 14px 28px rgba(7,23,97,.2);
+  display:grid;place-items:center;transform:rotate(3deg)}
+.avatar-tile::after{content:"";position:absolute;inset:14px;border-radius:24px;border:3px dashed rgba(255,255,255,.65)}
+.avatar-tile b{font:900 clamp(4rem,11vw,7rem)/1 "Trebuchet MS",sans-serif;color:#fff;text-shadow:0 6px 0 rgba(7,23,97,.22)}
+.avatar-tile .mini-sticker{position:absolute;right:-18px;bottom:-14px;padding:7px 12px;border-radius:999px;background:var(--mint);
+  border:3px solid #fff;box-shadow:0 6px 14px rgba(7,23,97,.2);font-weight:900;font-size:.75rem;transform:rotate(-8deg)}
+.hinge{height:18px;width:82%;margin:-2px auto;border-radius:0 0 18px 18px;
+  background:linear-gradient(180deg,#bcd2f2,#7d9ed3);box-shadow:inset 0 -4px 8px rgba(7,23,97,.24)}
+.screen-bottom{background:linear-gradient(165deg,#f7fbff,#d9e9ff);padding:18px 22px 22px}
+.touch-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;color:#2b4490;font-weight:900;font-size:.84rem}
+.touch-head span:last-child{font-size:.72rem;opacity:.7}
+.touch-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px}
+.tile{position:relative;min-height:88px;text-align:left;cursor:pointer;border:4px solid #fff;border-radius:22px;padding:14px 16px;
+  color:#0b2b83;background:linear-gradient(160deg,#fff,#d9eaff);box-shadow:0 8px 0 rgba(10,58,148,.18);font-weight:900;font-size:1rem;
+  transition:transform .16s,box-shadow .16s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 11px 0 rgba(10,58,148,.18)}
+.tile:active{transform:translateY(5px);box-shadow:0 3px 0 rgba(10,58,148,.18)}
+.tile small{display:block;margin-top:4px;font-size:.72rem;font-weight:700;opacity:.68}
+.tile.t1{background:linear-gradient(160deg,#ffef9f,#ffd23f)}
+.tile.t2{background:linear-gradient(160deg,#c8ffe9,#7deac8)}
+.tile.t3{background:linear-gradient(160deg,#d9c9ff,#b69bff)}
+.stylus{position:absolute;right:24px;bottom:10px;width:108px;height:16px;border-radius:999px;transform:rotate(-22deg);
+  background:linear-gradient(90deg,#fff,#d9e7ff);border:2px solid rgba(7,23,97,.2);box-shadow:0 4px 8px rgba(7,23,97,.2);pointer-events:none}
+.stylus::after{content:"";position:absolute;right:-8px;top:1px;width:18px;height:11px;border-radius:0 8px 8px 0;background:#9fb4dc}
+
+/* ---------- Bandeau de chaînes ---------- */
+.marquee-wrap{margin:26px auto 0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marquee{display:flex;width:max-content;animation:marquee 34s linear infinite}
+.marquee-wrap:hover .marquee,.marquee-wrap:focus-within .marquee{animation-play-state:paused}
+.mq-group{display:flex;gap:12px;flex-shrink:0;padding-right:12px}
+.mq-item{display:flex;align-items:center;gap:9px;text-decoration:none;white-space:nowrap;padding:7px 15px 7px 7px;border-radius:999px;
+  background:rgba(255,255,255,.92);border:2px solid #fff;box-shadow:0 6px 16px rgba(3,12,61,.22);font-weight:900;color:#102f88;font-size:.88rem}
+.mq-item:hover{background:var(--yellow)}
+.mq-item img,.mq-initial{width:32px;height:32px;flex:0 0 32px;border-radius:50%;object-fit:cover;border:2px solid var(--blue);background:#dceaff;
+  display:grid;place-items:center;font-size:.8rem}
+.mq-initial{color:#1454c8}
+
+/* ---------- Section titres et filtres ---------- */
+.section-head{max-width:720px;margin:0 auto 26px;text-align:center;color:#fff}
+.kicker{display:inline-block;padding:4px 13px;border-radius:999px;background:var(--lilac);color:#21135e;font-weight:900;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.section-head h2{margin:10px 0 8px;font-size:clamp(1.9rem,4.3vw,2.8rem);font-weight:900;letter-spacing:-.035em;line-height:1.08}
+.section-head p{margin:0;color:#d7e6ff}
+.filters{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.filter{cursor:pointer;border-radius:999px;padding:7px 16px;border:2px solid rgba(255,255,255,.7);
+  background:rgba(255,255,255,.14);color:#eaf3ff;font-weight:900;font-size:.85rem}
+.filter:hover{background:rgba(255,255,255,.26)}
+.filter[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:#3b2a00}
+
+
+.icon-discord{
+  width:1.2em;
+  height:1.2em;
+  vertical-align:-.2em;
+  margin-right:.4em;
+  flex-shrink:0;
+}
+.contact-tiles{justify-content:center;margin-top:26px}
+.btn-big{
+  padding:20px 52px;
+  font-size:1.5rem;
+  border-radius:24px;
+  border-width:4px;
+  gap:14px;
+  box-shadow:0 9px 0 #bb8b00;
+}
+.btn-big:hover{box-shadow:0 11px 0 #bb8b00}
+.btn-big:active{transform:translateY(7px);box-shadow:0 2px 0 #bb8b00}
+.btn-big .icon-discord{width:1.6em;height:1.6em;margin-right:0}
+@media (max-width:520px){
+  .btn-big{width:100%;padding:18px 24px;font-size:1.25rem}
+}
+/* ---------- Cartes vidéo ---------- */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.vid{display:block;text-decoration:none;overflow:hidden;border-radius:24px;border:4px solid rgba(255,255,255,.85);
+  background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(214,233,255,.92));box-shadow:0 16px 32px rgba(2,10,50,.28);
+  transition:transform .2s,box-shadow .2s}
+.vid:hover{transform:translateY(-6px);box-shadow:0 24px 42px rgba(2,10,50,.36)}
+.media{position:relative;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#0a2a8e,#2479ef);}
+.media::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.28),transparent 38%)}
+.media img{width:100%;height:100%;display:block;object-fit:cover}
+.badge-type{position:absolute;top:10px;left:10px;z-index:2;padding:3px 10px;border-radius:999px;background:var(--yellow);color:#3b2a00;
+  border:2px solid #fff;font-weight:900;font-size:.68rem;letter-spacing:.06em}
+.play{position:absolute;inset:0;margin:auto;width:62px;height:62px;z-index:2;display:grid;place-items:center;border-radius:50%;
+  background:rgba(255,255,255,.94);border:4px solid rgba(255,255,255,.8);box-shadow:0 8px 20px rgba(0,0,0,.28);transition:transform .2s}
+.vid:hover .play{transform:scale(1.12)}
+.play i{display:block;margin-left:5px;border-left:22px solid #1454c8;border-block:14px solid transparent}
+.wmpbar{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;gap:6px;padding:5px 10px;
+  background:linear-gradient(180deg,rgba(8,20,63,.15),rgba(8,20,63,.82));color:#e9f4ff;font-size:.68rem;font-weight:800}
+.wmpbar i{width:9px;height:9px;border-radius:50%;background:var(--pink);border:1px solid rgba(255,255,255,.6)}
+.wmpbar i:nth-child(2){background:var(--yellow)}
+.wmpbar i:nth-child(3){background:var(--mint)}
+.wmpbar span{margin-left:auto}
+.vid-info{display:flex;align-items:center;gap:11px;padding:14px 15px 16px}
+.vid-info .mini-avatar{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:50%;object-fit:cover;
+  background:linear-gradient(145deg,var(--mint),var(--blue2));color:#0b2b83;border:2px solid #fff;font-weight:900}
+.vid-info strong{display:block;font-size:.96rem;line-height:1.25;color:#0b2b83}
+.vid-info small{display:block;margin-top:3px;color:#6574a4;font-size:.75rem;font-weight:700}
+.vid-info .arrow{margin-left:auto;color:#1454c8;font-weight:900}
+.more{margin-top:22px;padding-top:18px;border-top:2px dashed rgba(255,255,255,.45)}
+.more h3{margin:0 0 18px;text-align:center;color:#fff;font-size:1.4rem;font-weight:900}
+.voirplus-wrap{text-align:center;margin:24px 0 0}
+.voirplus{border:4px solid #fff;border-radius:999px;padding:10px 26px;cursor:pointer;font-weight:900;color:#fff;
+  background:linear-gradient(180deg,#4ba2ff,#145fdc);box-shadow:0 7px 0 #0a3a94;transition:transform .15s,box-shadow .15s}
+.voirplus:hover{transform:translateY(-2px);box-shadow:0 9px 0 #0a3a94}
+.voirplus:active{transform:translateY(5px);box-shadow:0 2px 0 #0a3a94}
+
+/* ---------- À propos ---------- */
+.about-win{max-width:900px;margin:0 auto}
+.about-grid{display:grid;grid-template-columns:220px 1fr;gap:26px;align-items:center}
+.about-photo{aspect-ratio:1;border-radius:28px;display:grid;place-items:center;background:linear-gradient(145deg,var(--blue2),var(--lilac));
+  border:5px solid #fff;box-shadow:0 12px 24px rgba(7,23,97,.18);font:900 5rem/1 "Trebuchet MS",sans-serif;color:#fff}
+.about-copy h3{margin:0 0 8px;font-size:1.9rem;font-weight:900;color:#0b2b83}
+.about-copy p{margin:0 0 12px;color:#46568b}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{padding:6px 12px;border-radius:999px;background:#eef4ff;border:2px solid #c5d8ff;color:#174aa9;font-weight:900;font-size:.76rem}
+
+/* ---------- Contact ---------- */
+.contact-win{max-width:760px;margin:0 auto}
+.contact-grid{display:grid;grid-template-columns:1fr;gap:18px;text-align:center}
+.contact-grid h3{margin:0 0 8px;font-size:2rem;font-weight:900;color:#0b2b83}
+.contact-grid p{margin:0 auto;max-width:40em;color:#46568b}
+.contact-tiles{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+.copy-status{min-height:1.3em;margin:14px 0 0;color:#1454c8;font-weight:800;font-size:.85rem}
+
+footer{padding:28px 18px 44px;text-align:center;color:#c8d9ff;font-size:.86rem}
+footer a{color:#fff}
+.footer-pill{display:inline-flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.footer-pill span{padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3)}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes drift{to{background-position:260px 260px,190px 190px,300px 300px}}
+
+/* ---------- Interface Wii : couche finale ---------- */
+:root{--wii-blue:#166fe8;--wii-deep:#062c91;--wii-ice:#d9efff}
+body{
+  font-family:"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;
+  background:
+    radial-gradient(ellipse at 50% -8%,rgba(255,255,255,.36),transparent 58%),
+    radial-gradient(circle at 18% 78%,rgba(120,216,255,.42),transparent 38%),
+    radial-gradient(circle at 82% 24%,rgba(255,255,255,.16),transparent 30%),
+    linear-gradient(180deg,rgba(10,88,207,.62),rgba(6,36,111,.82)),
+    url("assets/fond-wii.jpg") center center/cover fixed no-repeat;
+}
+body::before{
+  inset:-25%;opacity:.55;
+  background:repeating-conic-gradient(from 0deg at 50% 48%,rgba(255,255,255,.06) 0deg 7deg,transparent 7deg 17deg);
+  animation:wii-rays 48s linear infinite;
+}
+body::after{
+  inset:-10%;opacity:.5;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.7) 0 2px,transparent 3px),
+    radial-gradient(circle,rgba(170,230,255,.55) 0 3px,transparent 4px),
+    radial-gradient(circle,rgba(255,255,255,.35) 0 5px,transparent 6px);
+  background-size:170px 170px,260px 260px,340px 340px;
+  background-position:20px 30px,90px 120px,200px 60px;
+  animation:wii-bokeh 20s ease-in-out infinite alternate;
+}
+@keyframes wii-rays{to{transform:rotate(360deg)}}
+@keyframes wii-bokeh{to{transform:translate3d(30px,-24px,0) scale(1.04)}}
+
+.entry-pp{width:68px;height:68px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 8px 0 rgba(7,23,97,.22)}
+
+.bar{overflow:hidden;border-radius:32px;padding:10px 14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(190,224,255,.82));
+  box-shadow:0 8px 0 rgba(5,44,140,.24),0 22px 42px rgba(3,20,80,.28)}
+.bar::before{content:"";position:absolute;inset:3px 3px auto;height:42%;border-radius:28px 28px 60% 60%;
+  background:linear-gradient(rgba(255,255,255,.9),transparent);pointer-events:none}
+.brand-mark{width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,#fff,#d9ebff);color:#1668e8;
+  border:3px solid #fff;box-shadow:0 5px 0 rgba(6,48,145,.25);font:900 .9rem/1 "Arial Rounded MT Bold",sans-serif;letter-spacing:-.06em}
+.nav-links a[aria-current="page"]{background:linear-gradient(180deg,#59b4ff,#1468e8);box-shadow:0 4px 0 rgba(6,48,145,.25)}
+.icon-btn{border-radius:50%;box-shadow:0 5px 0 rgba(6,48,145,.25)}
+
+.wii-wordmark{display:block;margin:0 0 6px;font:900 clamp(3.4rem,8vw,5.6rem)/.9 "Arial Rounded MT Bold","Trebuchet MS",sans-serif;
+  letter-spacing:-.09em;color:#fff;text-shadow:0 7px 0 rgba(6,48,145,.55),0 14px 28px rgba(2,18,80,.35)}
+.hero-head h1{font-size:clamp(1.9rem,4.2vw,3rem);letter-spacing:-.04em;text-shadow:0 4px 14px rgba(2,18,80,.25)}
+.hero-head p{font-size:1rem}
+
+.console{position:relative;width:min(1040px,100%);margin:28px auto 6px;padding:26px;border-radius:44px;
+  background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border:2px solid rgba(255,255,255,.38);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 30px 70px rgba(2,20,90,.38)}
+.console::before{content:"";position:absolute;inset:-2px;border-radius:44px;background:linear-gradient(115deg,rgba(255,255,255,.32),transparent 36%);pointer-events:none}
+.wii-stage-head{position:relative;display:flex;justify-content:space-between;gap:12px;margin:0 4px 16px;
+  color:#eaf5ff;font-weight:900;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase}
+.channel-tiles{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.channel-tile{position:relative;display:grid;justify-items:center;gap:6px;min-height:142px;padding:16px 8px 12px;
+  border:0;border-radius:28px;cursor:pointer;color:#0d3ba7;background:linear-gradient(180deg,#fff,#cfe6ff);
+  box-shadow:0 9px 0 rgba(6,48,145,.26),0 18px 30px rgba(3,20,80,.26);font-weight:900;transition:transform .18s,box-shadow .18s}
+.channel-tile::before{content:"";position:absolute;inset:4px 4px auto;height:45%;border-radius:24px 24px 60% 60%;
+  background:linear-gradient(rgba(255,255,255,.9),transparent);pointer-events:none}
+.channel-tile::after{content:"";position:absolute;left:14%;right:14%;bottom:-13px;height:14px;border-radius:50%;
+  background:rgba(3,20,80,.22);filter:blur(7px)}
+.channel-tile:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 15px 0 rgba(6,48,145,.22),0 26px 38px rgba(3,20,80,.3)}
+.channel-tile:active{transform:translateY(4px);box-shadow:0 4px 0 rgba(6,48,145,.22)}
+.channel-tile .ch-ico{width:66px;height:66px;display:grid;place-items:center;border-radius:50%;
+  background:linear-gradient(145deg,var(--c1),var(--c2));color:#fff;border:4px solid #fff;
+  box-shadow:inset 0 4px 10px rgba(255,255,255,.55),0 6px 14px rgba(4,34,120,.25);font-size:1.6rem;line-height:1}
+.channel-tile span:nth-child(2){font-size:1rem}
+.channel-tile small{font-size:.7rem;opacity:.7}
+.ch1{--c1:#6ed6ff;--c2:#1468e8}.ch2{--c1:#ffd76b;--c2:#ff9f2e}.ch3{--c1:#a5f3d4;--c2:#28b98c}.ch4{--c1:#d4b8ff;--c2:#8a5ce8}
+.wii-pointer{position:absolute;right:5%;top:8%;width:46px;height:58px;z-index:4;pointer-events:none;
+  filter:drop-shadow(0 7px 9px rgba(3,20,80,.5));animation:wii-pointer 2.6s ease-in-out infinite}
+.wii-pointer::before{content:"";position:absolute;left:4px;top:2px;width:28px;height:38px;background:#fff;
+  clip-path:polygon(0 0,100% 32%,60% 42%,82% 100%,60% 100%,38% 56%,0 80%)}
+.wii-pointer::after{content:"";position:absolute;right:3px;bottom:3px;width:12px;height:12px;border-radius:50%;background:#fff}
+@keyframes wii-pointer{0%,100%{transform:translate(0,0)}50%{transform:translate(-10px,8px)}}
+
+.win{position:relative;border-radius:34px;border:4px solid rgba(255,255,255,.92);
+  background:linear-gradient(160deg,#fff,#e1f0ff);box-shadow:0 9px 0 rgba(5,44,140,.2),0 24px 44px rgba(3,20,80,.3)}
+.win::before{content:"";position:absolute;inset:0 0 auto;height:45%;border-radius:30px 30px 60% 60%;
+  background:linear-gradient(rgba(255,255,255,.75),transparent);pointer-events:none}
+.win-title{position:relative;border-radius:30px 30px 0 0;background:linear-gradient(90deg,#0a3ea8,#1c7ff4 55%,#8fd8ff)}
+.win-body{position:relative}
+.avatar-tile{border-radius:50%;border:6px solid #fff;background:linear-gradient(145deg,#8fe2ff,#c0aaff);
+  box-shadow:0 9px 0 rgba(6,48,145,.2),0 18px 30px rgba(3,20,80,.25)}
+.avatar-tile img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%}
+.avatar-tile::after{border-radius:50%;border:3px solid rgba(255,255,255,.85)}
+.avatar-tile .mini-sticker{border-radius:999px}
+
+.screen-bottom{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(200,228,255,.88))}
+.touch-grid{grid-template-columns:repeat(3,1fr)}
+.tile{border-radius:22px;border:3px solid #fff;background:linear-gradient(180deg,#fff,#dcecff);
+  box-shadow:0 7px 0 rgba(6,48,145,.18);font-size:.92rem}
+.tile.t1,.tile.t2,.tile.t3{background:linear-gradient(180deg,#fff,#dcecff)}
+.tile-ico{display:inline-grid;place-items:center;width:38px;height:38px;margin-bottom:6px;border-radius:50%;
+  background:linear-gradient(145deg,var(--a1),var(--a2));color:#fff;border:3px solid #fff;
+  box-shadow:inset 0 3px 7px rgba(255,255,255,.55),0 4px 10px rgba(4,34,120,.22);font-size:1rem}
+.tile.t1 .tile-ico{--a1:#6ed6ff;--a2:#1468e8}.tile.t2 .tile-ico{--a1:#ffd76b;--a2:#ff9f2e}.tile.t3 .tile-ico{--a1:#a5f3d4;--a2:#28b98c}
+.tile small{font-size:.69rem}
+.hinge{width:70%;background:linear-gradient(180deg,#d8eaff,#8fb2e8)}
+.stylus{display:none}
+
+.about-photo{border-radius:50%;overflow:hidden;border:6px solid #fff;
+  box-shadow:0 9px 0 rgba(6,48,145,.2),0 18px 30px rgba(3,20,80,.25)}
+.about-photo img{width:100%;height:100%;display:block;object-fit:cover}
+
+.section-head{padding:18px 20px;border-radius:30px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.24);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.25)}
+.vid{border-radius:28px;border:4px solid rgba(255,255,255,.92);
+  box-shadow:0 8px 0 rgba(5,44,140,.2),0 18px 34px rgba(3,20,80,.28)}
+.vid:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 14px 0 rgba(5,44,140,.18),0 26px 42px rgba(3,20,80,.32)}
+.play{box-shadow:0 6px 0 rgba(6,48,145,.18),0 10px 20px rgba(0,0,0,.24)}
+.filter,.voirplus{border-radius:999px;box-shadow:0 6px 0 rgba(6,48,145,.25)}
+
+@media (max-width:900px){
+  .channel-tiles{grid-template-columns:repeat(2,1fr)}
+  .wii-pointer{display:none}
+}
+@media (max-width:520px){
+  .console{padding:14px;border-radius:30px}
+  .channel-tiles{gap:10px}
+  .channel-tile{min-height:120px;padding:12px 6px 10px;border-radius:22px}
+  .channel-tile .ch-ico{width:52px;height:52px;font-size:1.2rem}
+  .wii-stage-head{font-size:.72rem}
+  .wii-wordmark{font-size:3.2rem}
+}
+
+@media (max-width:900px){
+  .screen-top .win-body{grid-template-columns:1fr}
+  .avatar-tile{width:180px}
+  .about-grid{grid-template-columns:1fr}
+  .about-photo{width:170px;margin:0 auto}
+}
+@media (max-width:760px){
+  .menu-btn{display:grid}
+  .nav-links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;gap:4px;padding:12px;
+    border-radius:24px;background:rgba(255,255,255,.97);border:3px solid #fff;box-shadow:0 18px 34px rgba(3,12,61,.3)}
+  .nav-links.open{display:flex}
+  .nav-links a{text-align:center;padding:11px}
+  .touch-grid{grid-template-columns:1fr 1fr}
+  .tile.t3{grid-column:1/-1;min-height:72px}
+  .stylus{display:none}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .bar{top:6px;padding:7px 8px 7px 10px}
+  .brand small{display:none}
+  .brand-mark{width:38px;height:38px}
+  .icon-btn{width:38px;height:38px}
+  .page{padding:42px 0}
+  .win-body{padding:18px}
+  .screen-top .win-body{padding:22px 18px}
+  .touch-grid{grid-template-columns:1fr}
+  .tile.t3{grid-column:auto}
+  .entree-card{padding:28px 18px 22px;border-radius:28px}
+  .logo-chip.wii{width:78px;height:78px;font-size:1.6rem}
+  .logo-chip.ds{width:62px;height:62px;font-size:1rem}
+  .enter-row{flex-direction:column}
+  .vgrid{grid-template-columns:1fr}
+}
+img[src="assets/pdp_pokemon.jpg"]{object-fit:cover;border-radius:50%}
+img.wii-wordmark-img{display:block;margin:0 auto 10px;width:clamp(96px,13vw,150px);height:clamp(96px,13vw,150px);aspect-ratio:1;object-fit:cover;border-radius:50%;filter:drop-shadow(0 7px 0 rgba(6,48,145,.55)) drop-shadow(0 14px 24px rgba(2,18,80,.35))}
+.logo-chip.wii,.brand-mark{overflow:hidden}
+.logo-chip.wii img,.brand-mark img{display:block;width:100%;height:100%;margin:0;object-fit:cover;border-radius:50%}
+
+/* ---------- Onglets Wii ---------- */
+.tab-box{position:relative;max-width:1040px;margin:0 auto;padding:18px;border-radius:34px;border:4px solid rgba(255,255,255,.92);
+  background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(205,229,255,.9));box-shadow:0 9px 0 rgba(5,44,140,.2),0 24px 44px rgba(3,20,80,.3)}
+.tab-box::before{content:"";position:absolute;inset:0 0 auto;height:45%;border-radius:30px 30px 60% 60%;
+  background:linear-gradient(rgba(255,255,255,.75),transparent);pointer-events:none}
+.tab-buttons{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+.tab-btn{position:relative;border:0;border-radius:24px;padding:14px 16px;cursor:pointer;font-family:inherit;font-weight:900;font-size:1rem;color:#0d3ba7;
+  background:linear-gradient(180deg,#e9f4ff,#bcd9ff);box-shadow:0 7px 0 rgba(6,48,145,.2),inset 0 2px 0 rgba(255,255,255,.9);transition:transform .18s,box-shadow .18s}
+.tab-btn::before{content:"";position:absolute;inset:3px 3px auto;height:42%;border-radius:20px 20px 60% 60%;
+  background:linear-gradient(rgba(255,255,255,.8),transparent);pointer-events:none}
+.tab-btn:hover{transform:translateY(-2px)}
+.tab-btn[aria-selected="true"]{color:#062c91;background:linear-gradient(180deg,#fff,#cfe6ff);transform:translateY(-3px);
+  box-shadow:0 10px 0 rgba(6,48,145,.25),0 16px 26px rgba(3,20,80,.22)}
+.tab-btn[aria-selected="true"]::after{content:"";position:absolute;left:50%;bottom:-13px;width:18px;height:18px;transform:translateX(-50%) rotate(45deg);
+  border-radius:3px;background:#fff;box-shadow:-2px 2px 0 rgba(6,48,145,.12)}
+.tab-panel{position:relative;padding:4px 4px 6px;border-radius:24px}
+.tab-panel[hidden]{display:none}
+.panel-title{margin:0 0 6px;color:#0b2b83;font-size:clamp(1.5rem,3.2vw,2.1rem);font-weight:900;letter-spacing:-.03em}
+.panel-intro{margin:0 0 16px;color:#40609e;font-size:.92rem;font-weight:700}
+.tab-panel .marquee-wrap{margin:6px auto 8px}
+.tab-panel .filters{margin:0 0 18px}
+.tab-panel .filter{color:#0d3ba7;border-color:rgba(13,59,167,.25);background:rgba(255,255,255,.9)}
+.tab-panel .filter[aria-pressed="true"]{background:var(--yellow);border-color:#e6bd32;color:#3b2a00}
+.tab-panel .vid{background:#fff}
+.tab-panel .more{border-top-color:rgba(13,59,167,.2)}
+.tab-panel .more h3{color:#0b2b83}
+.trust-win{margin-top:4px}
+.trust-win .win-body{padding:28px}
+.trust-identity{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center}
+.trust-identity h2{font-size:clamp(1.5rem,3.2vw,2.1rem)}
+.trust-identity p{margin:0;max-width:34em}
+.trust-identity .avatar-tile{width:min(100%,150px)}
+.trust-win .marquee-wrap{margin:22px auto 6px;padding:12px 18px;border-radius:24px;
+  background:rgba(255,255,255,.55);border:2px solid rgba(13,59,167,.1)}
+.trust-win .mq-group{gap:16px;padding-right:16px}
+.trust-win .mq-item{padding:9px 20px 9px 9px;font-size:.94rem}
+.trust-win .mq-item img,.trust-win .mq-initial{width:36px;height:36px;flex:0 0 36px}
+@media (max-width:900px){
+  .trust-identity{grid-template-columns:1fr}
+  .trust-identity .avatar-tile{width:120px;margin:0 auto}
+}
+
+/* ---------- Curseur Wii ---------- */
+:root{--wii-cursor:url("assets/wii-hand.png")}
+@media (hover:hover) and (pointer:fine){
+  html,body{cursor:var(--wii-cursor) 8 1,auto}
+  body *{cursor:inherit!important}
+  a,button,[role="tab"],.channel-tile,.filter,.voirplus{cursor:var(--wii-cursor) 8 1,pointer!important}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="entree" id="entree" role="dialog" aria-label="Entrer sur le portfolio">
+  <div class="entree-card">
+    <div class="entree-logos" aria-hidden="true">
+      <span class="logo-chip wii"><img src="assets/pdp_pokemon.jpg" alt=""></span><span class="entree-plus">✭</span><img class="entry-pp" src="assets/pdp_pokemon.jpg" alt=""><span class="entree-plus">✭</span><span class="logo-chip ds">DS</span>
+    </div>
+    <h2>Luka Corporation ✭</h2>
+    <p>Portfolio · édition console</p>
+    <button class="enter-main" id="enterBtn" type="button">Cliquer pour entrer ▶</button>
+    <div class="enter-row">
+      <button id="enterSound" type="button" aria-pressed="true">♪ avec le son</button>
+      <button id="enterSilent" type="button">Entrer sans son</button>
+    </div>
+  </div>
+</div>
+
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<header class="bar">
+  <a class="brand" href="#accueil" aria-label="Luka Corporation, retour à l'accueil">
+    <span class="brand-mark" aria-hidden="true"><img src="assets/pdp_pokemon.jpg" alt=""></span>
+    <span>Luka Corporation<small></small></span>
+  </a>
+  <nav aria-label="Navigation principale">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#projets">Montages</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="nav-actions">
+    <button class="icon-btn" id="soundToggle" type="button" aria-pressed="true" aria-label="Couper le son" title="Couper le son">♪</button>
+    <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Ouvrir le menu">☰</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page hero" id="accueil">
+    <div class="wrap">
+      <div class="hero-head reveal">
+        <img class="wii-wordmark-img" src="assets/pdp_pokemon.jpg" alt="Logo Tchak Montage">
+        <p class="hero-kicker"><i aria-hidden="true"></i>Commission Open</p>
+        <h1>Bienvenue dans le menu de <span>Luka</span> !</h1>
+        <p></p>
+      </div>
+
+      <div class="console reveal">
+        <div class="wii-stage-head"><span>✭ Menu des chaînes</span><span>02 · Luka Corporation</span></div>
+        <div class="channel-tiles" aria-label="Accès rapide">
+          <button class="channel-tile ch1" type="button" data-scroll="projets"><span class="ch-ico">▶</span><span>Montages</span><small></small></button>
+          <button class="channel-tile ch2" type="button" data-scroll="apropos"><span class="ch-ico">✦</span><span>À propos</span><small></small></button>
+          <button class="channel-tile ch3" type="button" data-scroll="contact"><span class="ch-ico">✉</span><span>Contact</span><small></small></button>
+          <button class="channel-tile ch4" type="button" data-scroll="accueil"><span class="ch-ico">✭</span><span>Profil</span><small></small></button>
+        </div>
+        <span class="wii-pointer" aria-hidden="true"></span>
+        <div class="win screen-top">
+          <div class="win-title"><span class="led" aria-hidden="true"></span> profil.wii <span class="dots" aria-hidden="true">•••</span></div>
+          <div class="win-body">
+            <div class="identity">
+              <h2><em>Luka Corporation</em></h2>
+
+              <p>Hello ! Je m'appelle Luka j'ai 17 ans et je suis monteur. Je suis en micro-entreprise et je travaille sur des projets variés, principalement sur YouTube ! Pour toutes questions, n'hésite pas à me contacter !</p>
+              <div class="cta-row">
+                <a class="btn" href="#projets">▶ Voir les montages</a>
+                <a class="btn alt" href="#contact">✉ Me contacter</a>
+              </div>
+            </div>
+            <div class="avatar-tile"><img src="assets/pdp_pokemon.jpg" alt="Photo de profil de Luka"><span class="mini-sticker">100% de style ✦</span></div>
+          </div>
+        </div>
+        <div class="hinge" aria-hidden="true"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="page" id="projets">
+    <div class="wrap">
+      <div class="tab-box reveal">
+        <div class="tab-buttons" role="tablist" aria-label="Choisir un contenu">
+          <button class="tab-btn" id="tabTrust" type="button" role="tab" aria-selected="true" aria-controls="panelTrust">✭ Ils m'ont fait confiance</button>
+          <button class="tab-btn" id="tabVideo" type="button" role="tab" aria-selected="false" aria-controls="panelVideo">▶ Vidéo</button>
+        </div>
+
+        <div class="tab-panel" id="panelTrust" role="tabpanel" aria-labelledby="tabTrust">
+          <div class="win trust-win">
+            <div class="win-title"><span class="led" aria-hidden="true"></span> chaines.montage.wii <span class="dots" aria-hidden="true">•••</span></div>
+            <div class="win-body">
+              <div class="identity trust-identity">
+                <div>
+                  <h2><em>Luka Corporation</em></h2>
+                  <p>Quelques chaînes avec lesquelles j'ai travaillé.</p>
+                </div>
+                <div class="avatar-tile"><img src="assets/pdp_pokemon.jpg" alt="Logo de la marque Luka Corporation"><span class="mini-sticker">100% de style ✦</span></div>
+              </div>
+              <div class="marquee-wrap" aria-label="Chaînes avec qui j'ai travaillé">
+                <div class="marquee" id="marquee"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panelVideo" role="tabpanel" aria-labelledby="tabVideo" hidden>
+          <h2 class="panel-title">Chaîne vidéo</h2>
+          <p class="panel-intro">Clique sur une miniature pour voir la vidéo.</p>
+          <div class="filters" role="group" aria-label="Filtrer les montages">
+            <button class="filter" type="button" data-filter="all" aria-pressed="true">✦ Tout voir</button>
+            <button class="filter" type="button" data-filter="short" aria-pressed="false">▯ Shorts</button>
+            <button class="filter" type="button" data-filter="long" aria-pressed="false">▶ Vidéos longues</button>
+          </div>
+          <div class="vgrid" id="vgrid"></div>
+          <div class="more" id="more" hidden>
+            <h3>Encore plus de montages :</h3>
+            <div class="vgrid" id="moreGrid"></div>
+          </div>
+          <p class="voirplus-wrap"><button class="voirplus" id="voirplus" type="button" aria-expanded="false" aria-controls="more">Voir plus ▾</button></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="apropos">
+    <div class="wrap">
+      <div class="section-head reveal">
+
+      <div class="win about-win reveal">
+        <div class="win-title"><span class="led" aria-hidden="true"></span> Portfolio_montage.wii <span class="dots" aria-hidden="true">•••</span></div>
+        <div class="win-body">
+          <div class="about-grid">
+            <div class="about-photo"><img src="assets/pdp_pokemon.jpg" alt="Photo de profil de Luka"></div>
+            <div class="about-copy">
+              <h3>Luka Corporation ✭</h3>
+              <p>J'ai travaillé sur plusieurs projets, shorts et vidéos longues. Pour des gros youtubeurs comme k-Ewan !</p>
+              <p>Que tu sois un débutant ou que tu sois déjà expérimenté je prends ton projet en charge ! Pour ça tu as juste à me contacter !</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+       <section class="page" id="contact">
+  <div class="wrap">
+    <div class="win contact-win reveal">
+      <div class="win-title"><span class="led" aria-hidden="true"></span> contact.wii <span class="dots" aria-hidden="true">•••</span></div>
+      <div class="win-body">
+        <div class="contact-grid">
+          <h3>Tu as des rushs à monter ?</h3>
+          <p>Écris-moi sur Discord !</p>
+          <div class="contact-tiles">
+            <a class="btn yellow btn-big" href="https://discord.com/users/978895798593003520" target="_blank" rel="noopener noreferrer">
+              <svg class="icon-discord" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/>
+              </svg>
+              Discord
+            </a>
+          </div>
+          <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © 2026 Luka Corporation · Fait avec une croix directionnelle et tout l'amour que j'ai légalement le droit de donner.
+</footer>
+
+<script type="application/json" id="fallbackData">
+{
+  "channels": [
+    {"id":"k-ewan","name":"K-Ewan","platform":"YouTube","url":"https://www.youtube.com/@k-ewan","avatar":"assets/pdp_pokemon.jpg"},
+    {"id":"xoon","name":"XOON","platform":"YouTube","url":"https://www.youtube.com/@Just_XOON","avatar":"https://yt3.googleusercontent.com/AVmSXcxZ4OK6OChpsx92lLPpqpE6RQrBNQD37K_7E01GBz0GS2iSgEAm9ijikw227Y1QNAaqmZo=s160-c-k-c0x00ffffff-no-rj"},
+    {"id":"sai-fu","name":"Sai-fu","platform":"YouTube","url":"https://www.youtube.com/@Sai-fuuu","avatar":"https://yt3.googleusercontent.com/rT_oASr91yT2KE3G8LkAVtQBm0gHzNei1ojfmGZyF9rrlL12E1HK2usCrlufqeyi1GVifHo2rOU=s160-c-k-c0x00ffffff-no-rj"},
+    {"id":"espalodons","name":"espalodons","platform":"YouTube","url":"https://www.youtube.com/@espalodons","avatar":"https://yt3.googleusercontent.com/JHU2w1PWoIUh6l7dd4KZymlI7G9vTUC1TIaaYj_AqxHZi2rpnNibYKeYo4o2RAMnh2FLc72WkQ=s160-c-k-c0x00ffffff-no-rj"},
+    {"id":"ardile","name":"Ardile","platform":"YouTube","url":"https://www.youtube.com/@ardilacciu","avatar":"https://yt3.googleusercontent.com/UovX5n0aFUUd7SSkZd8paNXoMXMNbbdX-qQwAB4-xmAc1E-CU8fFeGoIb-5cBAmfhajvFxttwXU=s160-c-k-c0x00ffffff-no-rj"}
+  ],
+  "videos": [
+    {"title":"Vidéo de K-Ewan","url":"https://www.youtube.com/watch?v=zVemms-73kM&t=16s","thumbnail":"https://i.ytimg.com/vi/zVemms-73kM/hqdefault.jpg","channelId":"k-ewan","type":"long","description":"Montage et rythme pour la chaîne K-Ewan."},
+    {"title":"LA 10G VA SAUVER POKEMON ?!","url":"https://www.youtube.com/shorts/rAa6H4MgsUE","thumbnail":"https://img.youtube.com/vi/rAa6H4MgsUE/hqdefault.jpg","type":"short","description":"Réflexion sur la 10G et l'avenir de Pokémon."},
+    {"title":"LES POKÉMONS LÉGENDAIRES QUI NOUS TABASSENT","url":"https://www.youtube.com/shorts/d75nLQxPyRU","thumbnail":"https://img.youtube.com/vi/d75nLQxPyRU/hqdefault.jpg","type":"short","description":"Ces légendaires qui nous ont fait souffrir."},
+    {"title":"Superdauphin est vraiment CASSÉ","url":"https://www.youtube.com/shorts/1gJt5wJ2E0Q","thumbnail":"https://img.youtube.com/vi/1gJt5wJ2E0Q/hqdefault.jpg","type":"short","description":"Pourquoi ce Pokémon est broken."},
+    {"title":"L'origine des noms des pokémons","url":"https://www.youtube.com/shorts/b6fzoL586Ko","thumbnail":"https://img.youtube.com/vi/b6fzoL586Ko/hqdefault.jpg","type":"short","description":"L'étymologie derrière tes Pokémon préférés."},
+    {"title":"Les PIRES talents","url":"https://www.youtube.com/shorts/5jzU9drMSKE","thumbnail":"https://img.youtube.com/vi/5jzU9drMSKE/hqdefault.jpg","type":"short","description":"Les talents les plus inutiles de Pokémon."},
+    {"title":"TADC : La SÉRIE qui a Créé un DIEU","url":"https://youtu.be/cw0in2ZvAzg","thumbnail":"https://img.youtube.com/vi/cw0in2ZvAzg/hqdefault.jpg","type":"long","description":"Analyse de la série The Amazing Digital Circus."}
+  ]
+}
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  var TRANSPARENT = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+  var esc = function (value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  };
+  var byId = function (id) { return document.getElementById(id); };
+
+  /* ---------- Son d'interface (Web Audio, aucun fichier externe) ---------- */
+  var soundOn = true, audioCtx = null;
+  try { soundOn = localStorage.getItem('tchak-ds-son') !== '0'; } catch (e) {}
+  function updateSoundButtons() {
+    var entry = byId('enterSound'), header = byId('soundToggle');
+    if (entry) { entry.setAttribute('aria-pressed', String(soundOn)); entry.textContent = soundOn ? '♪ avec le son' : '♪ sans son'; }
+    if (header) {
+      header.setAttribute('aria-pressed', String(soundOn));
+      header.textContent = soundOn ? '♪' : '×';
+      header.setAttribute('aria-label', soundOn ? 'Couper le son' : 'Activer le son');
+      header.title = soundOn ? 'Couper le son' : 'Activer le son';
+    }
+  }
+  function blip(freq) {
+    if (!soundOn) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = audioCtx || new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      var osc = audioCtx.createOscillator(), gain = audioCtx.createGain(), now = audioCtx.currentTime;
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq || 620, now);
+      osc.frequency.exponentialRampToValueAtTime((freq || 620) * 1.5, now + 0.09);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.09, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + 0.18);
+    } catch (e) { /* son optionnel */ }
+  }
+  function setSound(on) {
+    soundOn = !!on;
+    try { localStorage.setItem('tchak-ds-son', soundOn ? '1' : '0'); } catch (e) {}
+    updateSoundButtons();
+    if (soundOn) blip(740);
+  }
+  updateSoundButtons();
+
+  /* ---------- Écran d'entrée ---------- */
+  var entered = false;
+  try { entered = localStorage.getItem('tchak-ds-entree') === '1'; } catch (e) {}
+  var entree = byId('entree');
+  if (entered || !soundOn) {
+    if (entree) entree.hidden = true;
+  } else {
+    byId('enterBtn').addEventListener('click', function () { enterSite(true); });
+    byId('enterSilent').addEventListener('click', function () { setSound(false); enterSite(false); });
+    byId('enterSound').addEventListener('click', function () { setSound(!soundOn); });
+  }
+  function enterSite(withSound) {
+    try { localStorage.setItem('tchak-ds-entree', '1'); } catch (e) {}
+    if (entree) entree.hidden = true;
+    if (withSound) blip(880);
+  }
+
+  /* ---------- Navigation et révélation au scroll ---------- */
+  var menuToggle = byId('menuToggle'), navLinks = byId('navLinks');
+  menuToggle.addEventListener('click', function () {
+    var open = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  });
+  navLinks.addEventListener('click', function (event) {
+    if (event.target.closest('a')) {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.focus();
+    }
+  });
+  document.querySelectorAll('[data-scroll]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = byId(btn.getAttribute('data-scroll'));
+      if (target) { target.scrollIntoView({behavior:'smooth',block:'start'}); blip(560); }
+    });
+  });
+  byId('soundToggle').addEventListener('click', function () { setSound(!soundOn); });
+
+  var revealItems = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); revealObserver.unobserve(entry.target); }
+      });
+    }, {threshold:0.12});
+    revealItems.forEach(function (item) { revealObserver.observe(item); });
+  } else {
+    revealItems.forEach(function (item) { item.classList.add('in'); });
+  }
+  var navObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        if (link.getAttribute('href') === '#' + entry.target.id) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+    });
+  }, {rootMargin:'-35% 0px -55% 0px'});
+  document.querySelectorAll('main section[id]').forEach(function (section) { navObserver.observe(section); });
+
+  /* ---------- Données : portfolio.json avec repli intégré ---------- */
+  var DATA = {channels:[],videos:[]};
+  try { DATA = JSON.parse(byId('fallbackData').textContent); } catch (e) {}
+  var activeFilter = 'all', moreOpen = false;
+
+  function isShort(video) { return video.type === 'short' || /shorts\//.test(video.url || ''); }
+  function channelFor(video) {
+    var found = (DATA.channels || []).filter(function (c) { return c.id === video.channelId; })[0];
+    return found || {name:'Tchak Montage',url:'https://www.youtube.com/@Sauc3K3tchup'};
+  }
+  function guardImages(root) {
+    root.querySelectorAll('img[data-guard]').forEach(function (img) {
+      function fix() { if (img.src !== TRANSPARENT) img.src = TRANSPARENT; }
+      img.addEventListener('error', fix);
+      if (img.complete && img.naturalWidth === 0) fix();
+    });
+  }
+  function renderMarquee() {
+    var track = byId('marquee');
+    var channels = (DATA.channels || []).filter(function (c) { return c.name; });
+    track.innerHTML = '';
+    if (!channels.length) return;
+    var group = document.createElement('div');
+    group.className = 'mq-group';
+    channels.forEach(function (c) {
+      var a = document.createElement('a');
+      a.className = 'mq-item';
+      a.href = c.url || '#';
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.setAttribute('aria-label', 'Chaîne YouTube de ' + c.name);
+      if (c.avatar) {
+        var img = document.createElement('img');
+        img.src = c.avatar; img.alt = ''; img.loading = 'lazy'; img.setAttribute('data-guard','');
+        a.appendChild(img);
+      } else {
+        var initial = document.createElement('span');
+        initial.className = 'mq-initial';
+        initial.textContent = c.name.charAt(0).toUpperCase();
+        a.appendChild(initial);
+      }
+      var name = document.createElement('span');
+      name.textContent = c.name;
+      a.appendChild(name);
+      group.appendChild(a);
+    });
+    for (var i = 0; i < 4; i++) {
+      var clone = group.cloneNode(true);
+      if (i > 0) clone.setAttribute('aria-hidden','true');
+      track.appendChild(clone);
+    }
+    guardImages(track);
+  }
+  function videoCard(video) {
+    var channel = channelFor(video), short = isShort(video);
+    var initial = (channel.name || 'T').charAt(0).toUpperCase();
+    var thumb = video.thumbnail || TRANSPARENT;
+    var avatar = channel.avatar
+      ? '<img class="mini-avatar" src="' + esc(channel.avatar) + '" alt="" loading="lazy" data-guard>'
+      : '<span class="mini-avatar" aria-hidden="true">' + esc(initial) + '</span>';
+    return '<a class="vid" href="' + esc(video.url || '#') + '" target="_blank" rel="noopener noreferrer" aria-label="Voir « ' + esc(video.title) + ' » sur YouTube">' +
+      '<div class="media">' +
+        '<img src="' + esc(thumb) + '" alt="" loading="lazy" data-guard>' +
+        '<span class="badge-type">' + (short ? 'SHORT' : 'LONG') + '</span>' +
+        '<span class="play" aria-hidden="true"><i></i></span>' +
+        '<span class="wmpbar" aria-hidden="true"><i></i><i></i><i></i><span>▶ Lecture</span></span>' +
+      '</div>' +
+      '<div class="vid-info">' +
+        avatar +
+        '<span><strong>' + esc(video.title) + '</strong><small>' + esc(channel.name) + '</small></span>' +
+        '<span class="arrow" aria-hidden="true">↗</span>' +
+      '</div>' +
+    '</a>';
+  }
+  function renderVideos() {
+    var videos = (DATA.videos || []).filter(function (v) {
+      return activeFilter === 'all' || (activeFilter === 'short' ? isShort(v) : !isShort(v));
+    });
+    var main = videos.slice(0, 4), extra = videos.slice(4);
+    var mainEl = byId('vgrid'), moreEl = byId('more'), moreGrid = byId('moreGrid'), btn = byId('voirplus');
+    mainEl.innerHTML = main.map(videoCard).join('');
+    moreGrid.innerHTML = extra.map(videoCard).join('');
+    moreEl.hidden = !moreOpen || !extra.length;
+    btn.hidden = !extra.length;
+    btn.setAttribute('aria-expanded', String(moreOpen && !!extra.length));
+    btn.textContent = moreOpen ? 'Voir moins ▴' : 'Voir plus ▾';
+    guardImages(mainEl); guardImages(moreGrid);
+  }
+  function render() { renderMarquee(); renderVideos(); }
+  byId('voirplus').addEventListener('click', function () { moreOpen = !moreOpen; renderVideos(); blip(680); });
+  document.querySelectorAll('.filter').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activeFilter = btn.getAttribute('data-filter');
+      document.querySelectorAll('.filter').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      renderVideos(); blip(600);
+    });
+  });
+  var tabPairs = [[byId('tabTrust'), byId('panelTrust')], [byId('tabVideo'), byId('panelVideo')]];
+  function selectTab(index, focus) {
+    tabPairs.forEach(function (pair, i) {
+      var on = i === index;
+      pair[0].setAttribute('aria-selected', String(on));
+      pair[1].hidden = !on;
+    });
+    if (focus) tabPairs[index][0].focus();
+    blip(620);
+  }
+  tabPairs.forEach(function (pair, i) {
+    pair[0].addEventListener('click', function () { selectTab(i); });
+    pair[0].addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        selectTab((i + (e.key === 'ArrowRight' ? 1 : tabPairs.length - 1)) % tabPairs.length, true);
+      }
+    });
+  });
+  render();
+  if (location.protocol !== 'file:') {
+    fetch('portfolio.json', {cache:'no-cache'})
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (d && Array.isArray(d.videos) && Array.isArray(d.channels)) { DATA = d; render(); }
+      })
+      .catch(function () { /* repli intégré déjà affiché */ });
+  }
+
+  /* ---------- Copie de l'e-mail ---------- */
+  var copyButton = byId('copyEmail'), copyStatus = byId('copyStatus');
+  copyButton.addEventListener('click', function () {
+    var email = copyButton.getAttribute('data-email');
+    function done() { copyStatus.textContent = 'E-mail copié : ' + email; blip(820); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(done).catch(fallbackCopy);
+    } else fallbackCopy();
+    function fallbackCopy() {
+      try {
+        var input = document.createElement('textarea');
+        input.value = email; input.style.position = 'fixed'; input.style.opacity = '0';
+        document.body.appendChild(input); input.select(); document.execCommand('copy'); input.remove(); done();
+      } catch (e) { copyStatus.textContent = 'Copie impossible : ' + email; }
+    }
+  });
+})();
+</script>
+</body>
+</html>
