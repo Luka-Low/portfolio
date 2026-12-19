@@ -2,10 +2,17 @@
   "channels": [
     {
       "id": "k-ewan",
-      "name": "K-Ewan",
+      "name": "Ewan 에완",
       "platform": "YouTube",
       "url": "https://www.youtube.com/@k-ewan",
       "avatar": "assets/k-ewan-logo.png"
+    },
+    {
+      "id": "luka",
+      "name": "Luka",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/@Luka_onfline",
+      "avatar": "assets/pdp_pokemon.jpg"
     },
     {
       "id": "xoon",
@@ -49,6 +56,7 @@
       "title": "LA 10G VA SAUVER POKEMON ?!",
       "url": "https://www.youtube.com/shorts/rAa6H4MgsUE",
       "thumbnail": "https://img.youtube.com/vi/rAa6H4MgsUE/hqdefault.jpg",
+      "channelId": "luka",
       "type": "short",
       "description": "Réflexion sur la 10G et l'avenir de Pokémon."
     },
@@ -56,6 +64,7 @@
       "title": "LES POKÉMONS LÉGENDAIRES QUI NOUS TABASSENT",
       "url": "https://www.youtube.com/shorts/d75nLQxPyRU",
       "thumbnail": "https://img.youtube.com/vi/d75nLQxPyRU/hqdefault.jpg",
+      "channelId": "luka",
       "type": "short",
       "description": "Ces légendaires qui nous ont fait souffrir."
     },
@@ -63,6 +72,7 @@
       "title": "Superdauphin est vraiment CASSÉ",
       "url": "https://www.youtube.com/shorts/1gJt5wJ2E0Q",
       "thumbnail": "https://img.youtube.com/vi/1gJt5wJ2E0Q/hqdefault.jpg",
+      "channelId": "luka",
       "type": "short",
       "description": "Pourquoi ce Pokémon est broken."
     },
@@ -70,6 +80,7 @@
       "title": "L'origine des noms des pokémons",
       "url": "https://www.youtube.com/shorts/b6fzoL586Ko",
       "thumbnail": "https://img.youtube.com/vi/b6fzoL586Ko/hqdefault.jpg",
+      "channelId": "luka",
       "type": "short",
       "description": "L'étymologie derrière tes Pokémon préférés."
     },
@@ -77,6 +88,7 @@
       "title": "Les PIRES talents",
       "url": "https://www.youtube.com/shorts/5jzU9drMSKE",
       "thumbnail": "https://img.youtube.com/vi/5jzU9drMSKE/hqdefault.jpg",
+      "channelId": "luka",
       "type": "short",
       "description": "Les talents les plus inutiles de Pokémon."
     },
@@ -84,6 +96,7 @@
       "title": "TADC : La SÉRIE qui a Créé un DIEU",
       "url": "https://youtu.be/cw0in2ZvAzg",
       "thumbnail": "https://img.youtube.com/vi/cw0in2ZvAzg/hqdefault.jpg",
+      "channelId": "xoon",
       "type": "long",
       "description": "Analyse de la série The Amazing Digital Circus."
     }
