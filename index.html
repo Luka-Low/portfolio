@@ -236,12 +236,6 @@ button{font:inherit}
 .vid-info .arrow{margin-left:auto;color:#1454c8;font-weight:900}
 .more{margin-top:22px;padding-top:18px;border-top:2px dashed rgba(255,255,255,.45)}
 .more h3{margin:0 0 18px;text-align:center;color:#fff;font-size:1.4rem;font-weight:900}
-.voirplus-wrap{text-align:center;margin:24px 0 0}
-.voirplus{border:4px solid #fff;border-radius:999px;padding:10px 26px;cursor:pointer;font-weight:900;color:#fff;
-  background:linear-gradient(180deg,#4ba2ff,#145fdc);box-shadow:0 7px 0 #0a3a94;transition:transform .15s,box-shadow .15s}
-.voirplus:hover{transform:translateY(-2px);box-shadow:0 9px 0 #0a3a94}
-.voirplus:active{transform:translateY(5px);box-shadow:0 2px 0 #0a3a94}
-
 /* ---------- À propos ---------- */
 .about-win{max-width:900px;margin:0 auto}
 .about-grid{display:grid;grid-template-columns:220px 1fr;gap:26px;align-items:center}
@@ -380,7 +374,7 @@ body::after{
   box-shadow:0 8px 0 rgba(5,44,140,.2),0 18px 34px rgba(3,20,80,.28)}
 .vid:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 14px 0 rgba(5,44,140,.18),0 26px 42px rgba(3,20,80,.32)}
 .play{box-shadow:0 6px 0 rgba(6,48,145,.18),0 10px 20px rgba(0,0,0,.24)}
-.filter,.voirplus{border-radius:999px;box-shadow:0 6px 0 rgba(6,48,145,.25)}
+.filter{border-radius:999px;box-shadow:0 6px 0 rgba(6,48,145,.25)}
 
 @media (max-width:900px){
   .channel-tiles{grid-template-columns:repeat(2,1fr)}
@@ -480,7 +474,7 @@ img.wii-wordmark-img{display:block;margin:0 auto 10px;width:clamp(96px,13vw,150p
 @media (hover:hover) and (pointer:fine){
   html,body{cursor:var(--wii-cursor) 4 1,auto}
   body *{cursor:inherit!important}
-  a,button,[role="tab"],.channel-tile,.filter,.voirplus{cursor:var(--wii-cursor) 4 1,pointer!important}
+  a,button,[role="tab"],.channel-tile,.filter{cursor:var(--wii-cursor) 4 1,pointer!important}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -603,11 +597,6 @@ img.wii-wordmark-img{display:block;margin:0 auto 10px;width:clamp(96px,13vw,150p
             <button class="filter" type="button" data-filter="long" aria-pressed="false">▶ Vidéos longues</button>
           </div>
           <div class="vgrid" id="vgrid"></div>
-          <div class="more" id="more" hidden>
-            <h3>Encore plus de montages :</h3>
-            <div class="vgrid" id="moreGrid"></div>
-          </div>
-          <p class="voirplus-wrap"><button class="voirplus" id="voirplus" type="button" aria-expanded="false" aria-controls="more">Voir plus ▾</button></p>
         </div>
       </div>
     </div>
@@ -624,7 +613,7 @@ img.wii-wordmark-img{display:block;margin:0 auto 10px;width:clamp(96px,13vw,150p
             <div class="about-photo"><img src="assets/pdp_pokemon.jpg" alt="Photo de profil de Luka"></div>
             <div class="about-copy">
               <h3>Luka Corporation ✭</h3>
-              <p>J'ai travaillé sur plusieurs projets, shorts et vidéos longues. Pour des gros youtubeurs comme k-Ewan !</p>
+              <p>J'ai travaillé sur plusieurs projets, shorts et vidéos longues. Pour des gros youtubeurs comme Ewan !</p>
               <p>Que tu sois un débutant ou que tu sois déjà expérimenté je prends ton projet en charge ! Pour ça tu as juste à me contacter !</p>
               </div>
             </div>
@@ -829,7 +818,7 @@ img.wii-wordmark-img{display:block;margin:0 auto 10px;width:clamp(96px,13vw,150p
   /* ---------- Données : portfolio.json avec repli intégré ---------- */
   var DATA = {channels:[],videos:[]};
   try { DATA = JSON.parse(byId('fallbackData').textContent); } catch (e) {}
-  var activeFilter = 'all', moreOpen = false;
+  var activeFilter = 'all';
 
   function isShort(video) { return video.type === 'short' || /shorts\//.test(video.url || ''); }
   function channelFor(video) {
@@ -904,18 +893,11 @@ img.wii-wordmark-img{display:block;margin:0 auto 10px;width:clamp(96px,13vw,150p
     var videos = (DATA.videos || []).filter(function (v) {
       return activeFilter === 'all' || (activeFilter === 'short' ? isShort(v) : !isShort(v));
     });
-    var main = videos.slice(0, 4), extra = videos.slice(4);
-    var mainEl = byId('vgrid'), moreEl = byId('more'), moreGrid = byId('moreGrid'), btn = byId('voirplus');
-    mainEl.innerHTML = main.map(videoCard).join('');
-    moreGrid.innerHTML = extra.map(videoCard).join('');
-    moreEl.hidden = !moreOpen || !extra.length;
-    btn.hidden = !extra.length;
-    btn.setAttribute('aria-expanded', String(moreOpen && !!extra.length));
-    btn.textContent = moreOpen ? 'Voir moins ▴' : 'Voir plus ▾';
-    guardImages(mainEl); guardImages(moreGrid);
+    var mainEl = byId('vgrid');
+    mainEl.innerHTML = videos.map(videoCard).join('');
+    guardImages(mainEl);
   }
   function render() { renderMarquee(); renderVideos(); }
-  byId('voirplus').addEventListener('click', function () { moreOpen = !moreOpen; renderVideos(); blip(680); });
   document.querySelectorAll('.filter').forEach(function (btn) {
     btn.addEventListener('click', function () {
       activeFilter = btn.getAttribute('data-filter');
